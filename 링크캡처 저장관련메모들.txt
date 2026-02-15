@@ -1,0 +1,76 @@
+1. screenshot‑OCR – Tesseract 기반 캡처 OCR (GitHub) 참고하여 이미지 캡처 시 텍스트로 변환 하는 기능 (https://github.com/vik-ma/screenshot-OCR?utm_source=chatgpt.com)
+2. gpt의 캔버스와 같은 기능(이미지 캡처한 텍스트가 출력되는 공간, 유저가 수정도 가능한 인터렉티브한 공간)
+3. save‑links – 간단 링크/북마크 저장 웹 앱 (GitHub, https://github.com/praveenjadhav1510/save-links?utm_source=chatgpt.com)을 참고하여 기사나 유뷰트 영상 링크를 저장하면 썸네일을 만들어 적용하고, 카테고리를 나눌 수 있는 기능
+4.(추가기능) openai API를 사용하여 텍스트 기반으로 저장된 스크랩의 제목을 확인하여 자동으로 카테고리를 생성하고 분류해주는 기능
+
+MVP를 만들어주세요. 
+
+
+
+
+오늘 일정표
+https://github.com/ereid7/electron-bookmark-manager?utm_source=chatgpt.com >> 이정도 수준으로 만드는 것을 목표
+6시간 마감
+1시간 - 5시까지 기초 셋업 완료(VScode기반 O
++깃허브 레포지터리(https://github.com/kkongwang/InsightClip.git) 만들기 O
++ wsl 설치O 
++ 코덱스 룰, 스킬 적용)
+
+1시간 - 6시까지 위에 만든 질문을 활용하여 앱 만들고 실행까지 테스트
+저녁식사
+7시부터 시작
+11시까지 실행하면서 부족한 부분 보완 및 기능 추가 및 잘못 구현된 기능 확인 및 수정
+최소한의 MVP 가능한 UI/UX 환경 만들기.
+
+
+
+diff --git a/c:\Users\orkay\Desktop\InsightClip\docs/EASY_USER_GUIDE_KR.md b/c:\Users\orkay\Desktop\InsightClip\docs/EASY_USER_GUIDE_KR.md
+--- a/c:\Users\orkay\Desktop\InsightClip\docs/EASY_USER_GUIDE_KR.md
++++ b/c:\Users\orkay\Desktop\InsightClip\docs/EASY_USER_GUIDE_KR.md
+@@ -28,6 +28,7 @@
+ 1. `Capture Desktop and OCR` 버튼을 누릅니다.
+-2. 앱이 현재 모니터 화면을 자동으로 캡처합니다. (공유 선택 창이 안 떠도 정상입니다)
+-3. 잠시 기다리면 왼쪽 목록에 `Capture #번호`가 생깁니다.
+-4. 해당 항목을 눌러 오른쪽 텍스트 박스를 확인합니다.
+-5. 글자를 고친 뒤 `Save Edited Version`을 누릅니다.
++2. 앱 창이 잠깐 사라졌다가 다시 나타납니다. (정상 동작)
++3. 이때 화면에 크게 보이던 다른 창(예: 브라우저)을 우선 캡처합니다.
++4. 잠시 기다리면 왼쪽 목록에 `Capture #번호`가 생깁니다.
++5. 해당 항목을 눌러 오른쪽 텍스트 박스를 확인합니다.
++6. 글자를 고친 뒤 `Save Edited Version`을 누릅니다.
+
+B 링크 저장 을 실행했을 때입니다.
+1.주소를 추가하고 Create Category를 눌렀을 때 `Tag: 카테고리이름`이 추가됩니다.  
+2.그런데 기능에 문제가 있습니다. `Tag: 카테고리이름'을 눌렀을 때 아무런 반응이 없고, Suggest Categories 를 눌렀을 때도 아무런 반응이 없습니다. 
+
+추가 반영했으면 하는 사항입니다.
+1. 주소를 세이브했을 때 저장소에서 그 주소의 내용물에 대한 제목과 한줄 요약이 왼쪽 화면에 같이 나오면 좋을 것 같습니다. - openai api를 사용하지 않고 무료로 이용할 수 있는 라이브러리가 있다면 그 라이브러리를 사용해주세요.
+2. 카테고리 이름 리스트가 있는 ui창이 있고, 그 카테고리를 눌럿을 떄, 카테고리별로 따로 볼 수 있는 ui창이 필요합니다.  
+
+
+
+메타데이터/미리보기 추출 라이브러리 (Open Graph / Twitter Cards 등)
+
+microlinkhq/metascraper – 다양한 메타데이터(Open Graph, Twitter Cards, JSON-LD 등)에서 unified metadata를 추출하는 Node.js 라이브러리
+
+jshemas/openGraphScraper – Open Graph와 Twitter Cards 메타 태그를 파싱해 URL preview 정보를 추출하는 Node 모듈
+
+webpreview (PyPI) – Python 패키지로 URL에서 제목/설명/이미지 등 미리보기 데이터를 추출(OG, Twitter Card 포함)
+
+LayeredStudio/page-meta – PHP 라이브러리로 Open Graph 및 HTML meta 태그 등에서 URL 정보 추출
+
+깃허브에 올라온 내용을 참고하여 “URL을 기반으로 소셜미디어(트위터, 인스타, 페이스북 등) 링크 메타데이터/미리보기 추출” 또는 관련 기능"을 구현할 수 있을까요? 
+
+
+추가할 기능
+
+2) Links + Thumbnail + Manual Categories 
+여기에 제목 수정하는 박스 아래에 수정 가능한 메모 칸 추가 
+왼쪽 란에 추가된 링크들 드래그로 정렬할 수 있는 기능 추가
+추가된 링크 클릭하여 삭제할 수 있는 버튼 추가
+
+1) OCR Capture + Interactive Text Canvas
+여기에 제목 수정하는 박스 아래에 수정 가능한 메모 칸 추가 
+왼쪽 란에 추가된 링크들 드래그로 정렬할 수 있는 기능 추가
+추가된 링크 클릭하여 삭제할 수 있는 버튼 추가
+

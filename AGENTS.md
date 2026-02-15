@@ -14,7 +14,7 @@
 4. 파괴적 히스토리/체크아웃 (`git reset --hard`, `git checkout --`, force-clean)
 
 ### Development environment (WSL-first)
-- 기본 개발 환경은 WSL로 사용한다.
+- 기본 개발 환경은 WSL2로 사용한다.
 - 의존성 설치, 코드 생성, lint/typecheck/test, 빌드 등 개발 도구 실행은 WSL에서 수행한다.
 - Windows는 앱 실행/수동 검증/패키징 확인 용도로 사용한다.
 - 동일 작업에 대해 WSL 명령을 우선 제시하고, Windows 명령은 실행 단계에서만 보조적으로 사용한다.
